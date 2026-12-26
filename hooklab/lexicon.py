@@ -7,9 +7,10 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Tuple
 
 from .normalize import normalize
+from .paths import data_dir, patterns_file
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-PATTERNS_FILE = DATA_DIR / "hook_patterns.json"
+DATA_DIR = data_dir()
+PATTERNS_FILE = patterns_file()
 
 
 # Arabic attaches short particles to the front of a word. Matching "مش"

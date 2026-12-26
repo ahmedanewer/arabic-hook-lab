@@ -16,9 +16,10 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional
 
 from .normalize import normalize
+from .paths import bank_path
 
 SCHEMA = 1
-DEFAULT_BANK = Path(__file__).resolve().parent.parent / "data" / "hook-bank.json"
+DEFAULT_BANK = bank_path()
 
 
 def fingerprint(text: str) -> str:

@@ -14,16 +14,22 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from .paths import tool_path
+
 
 class MediaError(RuntimeError):
     pass
 
 
 def _require(tool: str) -> str:
-    path = shutil.which(tool)
-    if not path:
+    """ffmpeg/ffprobe: the copy shipped with the app first, then PATH."""
+    path = tool_path(tool)
+    if os.path.isabs(path) and os.path.exists(path):
+        return path
+    found = shutil.which(tool)
+    if not found:
         raise MediaError(f"{tool} is not installed or not on PATH")
-    return path
+    return found
 
 
 def run(cmd: List[str]) -> str:

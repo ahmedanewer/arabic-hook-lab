@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arabic-hook-lab"
-version = "0.4.0"
+version = "0.5.0"
 description = "Arabic-first hook analyzer: pulls the first three seconds out of a Reel, TikTok or Short, classifies the hook and the dialect, and grows a shared hook bank."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -16,8 +16,12 @@ dependencies = [
   "faster-whisper>=1.0.0",
 ]
 
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+
 [project.scripts]
 hooklab = "hooklab.cli:main"
+hooklab-gui = "hooklab.gui:launch"
 
 [project.urls]
 Homepage = "https://github.com/ahmedanewer/arabic-hook-lab"

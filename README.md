@@ -26,6 +26,20 @@ An Arabic-first (and English) analyzer for the first three seconds of short vide
 - **الصورة**: ٩ فريمات من أول ٣ ثواني + contact sheet، عدد القطعات، الإضاءة، الحركة
 - **سجل JSON** كامل + **تقرير Markdown** + **مدخل في البنك**
 
+## نسخة ويندوز جاهزة (بدون تثبيت)
+
+مش عايز تتعامل مع بايثون و `ffmpeg`؟ فيه تطبيق جاهز:
+
+**[HookLab.exe — آخر نسخة](https://github.com/ahmedanewer/arabic-hook-lab/releases/latest)**
+
+ملف واحد، دبل كليك، وشباك فيه خانة لينك وزرار تحليل. `ffmpeg` جواه، وأول تحليل بينزّل موديل Whisper مرة واحدة بس وبعدها البرنامج بيشتغل أوفلاين.
+
+الشباك بيوري نوع الهوك واللهجة والثقة والأدلة والتقرير الكامل، ومعاه إحصائيات البنك وتصديره. التحليلات بتتخزن في `%LOCALAPPDATA%\HookLab` وبتضيف على نسختك من البنك.
+
+الدليل الكامل: [docs/windows-app-ar.md](docs/windows-app-ar.md)
+
+اللي عايز يشتغل من الطرفية يكمّل من هنا:
+
 ## التثبيت
 
 محتاج Python 3.9+ و`ffmpeg` على الجهاز.
@@ -68,6 +82,7 @@ hooklab analyze ./my_reel.mp4
 | `hooklab bank list` | عرض الموجود في البنك |
 | `hooklab bank export` | تصدير البنك كـ prompt library |
 | `hooklab search "<كلام>"` | بحث في البنك بمعالجة عربية للتهجئة |
+| `hooklab-gui` | يفتح نفس التطبيق بالشباك من نسخة بايثون |
 | `hooklab stats` | العدد حسب النوع واللهجة واللغة + آخر الإضافات |
 | `hooklab export` | تصدير البنك CSV وMarkdown |
 | `hooklab compare <id1> <id2>` | هوكين جنب بعض بالتصنيف والثقة والدليل |
@@ -160,6 +175,8 @@ MIT — استخدمه، عدّل فيه، ووزّعه. شوف [LICENSE](LICENS
 
 **Free and open.** MIT for the code and the bank. There is no paid tier and nothing held back.
 
+**Windows app (no install).** Don't want to deal with Python and ffmpeg? Download the desktop app from the [latest release](https://github.com/ahmedanewer/arabic-hook-lab/releases/latest) and run `HookLab.exe`. One file, double-click, paste a link or pick a file, press analyze. ffmpeg is inside the exe; the first analysis downloads the Whisper model once (~480 MB for the default `small`) and after that the app works offline. The window shows the hook type, the dialect, both confidences, the evidence and the full report, plus bank stats and export. Analyses land in `%LOCALAPPDATA%\HookLab` and append to your own copy of the bank. Guide (Arabic): [docs/windows-app-ar.md](docs/windows-app-ar.md).
+
 **Install**
 
 ```bash
@@ -185,6 +202,7 @@ hooklab stats --recent 10
 hooklab export --format csv,md
 hooklab compare hk-1d23388fb3 hk-28b15b1bb2
 hooklab contribute
+hooklab-gui          # the same app as a window, from a source install
 ```
 
 **Output per video**

@@ -1,0 +1,71 @@
+name: windows-app
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the app and the build tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . PySide6 pyinstaller
+
+      - name: Run the unit tests on Windows
+        run: python -m unittest discover -s tests -v
+
+      - name: Bundle ffmpeg
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build-bin | Out-Null
+          $url = "https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-win64-gpl.zip"
+          Invoke-WebRequest -Uri $url -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg-src -Force
+          $ffmpeg = Get-ChildItem ffmpeg-src -Recurse -Filter ffmpeg.exe | Select-Object -First 1
+          $ffprobe = Get-ChildItem ffmpeg-src -Recurse -Filter ffprobe.exe | Select-Object -First 1
+          Copy-Item $ffmpeg.FullName build-bin\ffmpeg.exe
+          Copy-Item $ffprobe.FullName build-bin\ffprobe.exe
+          Get-ChildItem build-bin | Select-Object Name, Length
+
+      - name: Build the one-file app
+        run: python -m PyInstaller packaging/windows/HookLab.spec --noconfirm --clean
+
+      - name: Self-test the built exe
+        shell: pwsh
+        run: |
+          $env:HOOKLAB_SELFTEST_LOG = "${{ github.workspace }}\selftest.log"
+          $process = Start-Process -FilePath "dist\HookLab.exe" -ArgumentList "--selftest" -Wait -PassThru
+          Get-Content selftest.log
+          if ($process.ExitCode -ne 0) { throw "HookLab.exe failed its self-test" }
+          $size = (Get-Item dist\HookLab.exe).Length / 1MB
+          "HookLab.exe is {0:N1} MB" -f $size | Tee-Object -FilePath size.txt
+
+      - name: Upload the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: HookLab-windows-x64
+          path: dist/HookLab.exe
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $size = Get-Content size.txt
+          gh release create $tag "dist/HookLab.exe#HookLab $tag — Windows x64" `
+            --title "HookLab $tag" `
+            --notes "The desktop app for arabic-hook-lab: one file, nothing to install.`n`n$size`n`nDownload HookLab.exe and double-click it. Paste a Reel, TikTok or Shorts link or pick a video file, then press analyze. ffmpeg is inside the exe. The first analysis downloads the Whisper model once (about 480 MB for the default small model); after that the app works offline."
