@@ -36,7 +36,9 @@ An Arabic-first (and English) analyzer for the first three seconds of short vide
 
 الشباك بيوري نوع الهوك واللهجة والثقة والأدلة والتقرير الكامل، ومعاه إحصائيات البنك وتصديره. التحليلات بتتخزن في `%LOCALAPPDATA%\HookLab` وبتضيف على نسختك من البنك.
 
-الدليل الكامل: [docs/windows-app-ar.md](docs/windows-app-ar.md)
+الدليل الكامل لنسخة ويندوز الجاهزة: [docs/windows-app-ar.md](docs/windows-app-ar.md)
+
+دليل تثبيت نسخة المصدر على ويندوز: [docs/windows-guide-ar.md](docs/windows-guide-ar.md)
 
 اللي عايز يشتغل من الطرفية يكمّل من هنا:
 
@@ -175,7 +177,7 @@ MIT — استخدمه، عدّل فيه، ووزّعه. شوف [LICENSE](LICENS
 
 **Free and open.** MIT for the code and the bank. There is no paid tier and nothing held back.
 
-**Windows app (no install).** Don't want to deal with Python and ffmpeg? Download the desktop app from the [latest release](https://github.com/ahmedanewer/arabic-hook-lab/releases/latest) and run `HookLab.exe`. One file, double-click, paste a link or pick a file, press analyze. ffmpeg is inside the exe; the first analysis downloads the Whisper model once (~480 MB for the default `small`) and after that the app works offline. The window shows the hook type, the dialect, both confidences, the evidence and the full report, plus bank stats and export. Analyses land in `%LOCALAPPDATA%\HookLab` and append to your own copy of the bank. Guide (Arabic): [docs/windows-app-ar.md](docs/windows-app-ar.md).
+**Windows app (no install).** Don't want to deal with Python and ffmpeg? Download the desktop app from the [latest release](https://github.com/ahmedanewer/arabic-hook-lab/releases/latest) and run `HookLab.exe`. One file, double-click, paste a link or pick a file, press analyze. ffmpeg is inside the exe; the first analysis downloads the Whisper model once (~480 MB for the default `small`) and after that the app works offline. The window shows the hook type, the dialect, both confidences, the evidence and the full report, plus bank stats and export. Analyses land in `%LOCALAPPDATA%\HookLab` and append to your own copy of the bank. Guide (Arabic): [docs/windows-app-ar.md](docs/windows-app-ar.md). Source setup guide (Arabic): [docs/windows-guide-ar.md](docs/windows-guide-ar.md).
 
 **Install**
 
