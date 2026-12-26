@@ -1,0 +1,2 @@
+include data/hook_patterns.json
+include data/hook-bank.json

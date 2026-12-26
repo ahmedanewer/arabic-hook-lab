@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-hook-lab"
+version = "0.3.0"
+description = "Arabic-first hook analyzer: pulls the first three seconds out of a Reel, TikTok or Short, classifies the hook and the dialect, and grows a shared hook bank."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Anwar" }]
+keywords = ["arabic", "marketing", "hooks", "reels", "tiktok", "whisper", "content"]
+dependencies = [
+  "yt-dlp>=2024.1.1",
+  "faster-whisper>=1.0.0",
+]
+
+[project.scripts]
+hooklab = "hooklab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ahmedanewer/arabic-hook-lab"
+
+[tool.setuptools.packages.find]
+include = ["hooklab*"]
+
+[tool.setuptools.package-data]
+hooklab = ["../data/*.json"]
