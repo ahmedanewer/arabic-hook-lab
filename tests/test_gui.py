@@ -100,6 +100,13 @@ class BankLineTests(unittest.TestCase):
     def test_bank_line(self):
         self.assertEqual(gui.bank_line(7), "البنك: 7 هوك")
 
+    def test_bank_stats_text(self):
+        text = gui.bank_stats_text({"count": 7, "by_type": {"question": 3, "number": 4},
+                                    "by_dialect": {"egyptian": 7}, "by_language": {"ar": 7}})
+        self.assertIn("7", text)
+        self.assertIn("question 3", text)
+        self.assertIn("مصري" in text or "egyptian" in text, (True,))
+
 
 class PathTests(unittest.TestCase):
     def test_bank_override(self):

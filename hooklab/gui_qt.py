@@ -108,7 +108,7 @@ class HookLabWindow(QWidget):
     def __init__(self) -> None:
         super().__init__()
         self.setWindowTitle(f"{model.APP_NAME} {__version__}")
-        self.setMinimumSize(980, 780)
+        self.setMinimumSize(900, 640)
         self.setAcceptDrops(True)
         self.bank = Bank()
         self.worker: Optional[AnalyzeWorker] = None
@@ -132,7 +132,7 @@ class HookLabWindow(QWidget):
         titles = QVBoxLayout()
         title = QLabel(model.APP_NAME)
         title.setObjectName("title")
-        subtitle = QLabel("محلل الهوك العربي — أول ٣ ثواني من الريل")
+        subtitle = QLabel("محلل الهوك العربي · أول ٣ ثواني من الريل")
         subtitle.setObjectName("subtitle")
         titles.addWidget(title)
         titles.addWidget(subtitle)
@@ -207,7 +207,7 @@ class HookLabWindow(QWidget):
         self.card = QGroupBox("النتيجة")
         card_layout = QVBoxLayout(self.card)
         card_layout.setSpacing(6)
-        self.placeholder = QLabel("لسه مفيش تحليل — الصق لينك واضغط تحليل.")
+        self.placeholder = QLabel("لسه مفيش تحليل · الصق لينك واضغط تحليل.")
         self.placeholder.setObjectName("placeholder")
         card_layout.addWidget(self.placeholder)
         self.headline = QLabel("")
@@ -322,7 +322,7 @@ class HookLabWindow(QWidget):
         except OSError as exc:
             self.report.setPlainText(f"مش قادر أقرا التقرير: {exc}")
         added = "اتضاف للبنك" if result.added_to_bank else f"مالوش داعي يضاف ({result.bank_reason})"
-        self.status.setText(f"خلص — {facts['id']} · {added}")
+        self.status.setText(f"خلص · {facts['id']} · {added}")
         self._refresh_bank_line()
 
     def _failed(self, message: str) -> None:
@@ -350,14 +350,7 @@ class HookLabWindow(QWidget):
         self.bank_label.setText(model.bank_line(len(self.bank.entries)))
 
     def show_bank_stats(self) -> None:
-        stats = self.bank.stats()
-        lines = [
-            f"عدد الهوكات: {stats['count']}",
-            "الأنواع: " + (", ".join(f"{k} {v}" for k, v in stats["by_type"].items()) or "—"),
-            "اللهجات: " + (", ".join(f"{k} {v}" for k, v in stats["by_dialect"].items()) or "—"),
-            "اللغات: " + (", ".join(f"{k} {v}" for k, v in stats["by_language"].items()) or "—"),
-        ]
-        QMessageBox.information(self, "البنك", "\n".join(lines))
+        QMessageBox.information(self, "البنك", model.bank_stats_text(self.bank.stats()))
 
     def export_bank(self) -> None:
         try:

@@ -23,10 +23,10 @@ APP_NAME = "HookLab"
 
 # model size -> (label, approximate download in MB)
 MODEL_CHOICES = [
-    ("tiny", "سريع جدًا — أقل دقة", 75),
+    ("tiny", "سريع جدًا · أقل دقة", 75),
     ("base", "سريع", 145),
     ("small", "متوازن (المقترح)", 484),
-    ("medium", "أدق — أبطأ", 1500),
+    ("medium", "أدق · أبطأ", 1500),
 ]
 
 LANGUAGE_CHOICES = [
@@ -73,7 +73,7 @@ def source_problem(kind: str) -> str:
     if kind == "empty":
         return "الصق لينك أو اختار ملف الأول"
     if kind == "missing":
-        return "المسار ده مش موجود — اختار الملف من الزرار جنبه"
+        return "المسار ده مش موجود · اختار الملف من الزرار جنبه"
     return ""
 
 
@@ -139,6 +139,18 @@ def detail_lines(entry: Dict[str, object]) -> List[str]:
 
 def bank_line(count: int) -> str:
     return f"البنك: {count} هوك"
+
+
+def bank_stats_text(stats: Dict[str, object]) -> str:
+    """The bank summary the window shows, in Arabic."""
+    def counts(values) -> str:
+        return ", ".join(f"{name} {count}" for name, count in (values or {}).items()) or "—"
+    return "\n".join([
+        f"عدد الهوكات: {stats.get('count', 0)}",
+        "الأنواع: " + counts(stats.get("by_type")),
+        "اللهجات: " + counts(stats.get("by_dialect")),
+        "اللغات: " + counts(stats.get("by_language")),
+    ])
 
 
 def model_cache_root() -> Path:
