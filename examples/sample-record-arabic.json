@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "created_at": "2026-12-26T01:09:36Z",
+ "language": "ar",
+ "source": {
+  "url": "https://archive.org/download/TikTok-7511388597858176263/7511388597858176263.mp4",
+  "platform": "direct",
+  "video_id": "7511388597858176263",
+  "title": "7511388597858176263",
+  "uploader": "",
+  "duration_s": 0.0
+ },
+ "media": {
+  "duration_s": 59.57,
+  "width": 1080,
+  "height": 1920,
+  "fps": 29.98,
+  "has_audio": true,
+  "has_video": true,
+  "codec": "hevc"
+ },
+ "hook": {
+  "text": "هل اسم كريم؟ رافي رافي رافي انتعطيتني اشهد ايش",
+  "window_s": 3.0,
+  "type": "question",
+  "type_ar": "سؤال",
+  "confidence": 0.62,
+  "also": [],
+  "scores": {
+   "question": 3.615,
+   "pattern_interrupt": 0.315
+  },
+  "evidence": [
+   {
+    "pattern": "هل",
+    "weight": 1.3,
+    "position": 0
+   },
+   {
+    "pattern": "ايش",
+    "weight": 0.66,
+    "position": 8
+   },
+   {
+    "pattern": "هل",
+    "weight": 0.45,
+    "position": 11
+   },
+   {
+    "pattern": "والله",
+    "weight": 0.32,
+    "position": 10
+   }
+  ]
+ },
+ "dialect": {
+  "label": "egyptian",
+  "label_ar": "مصري",
+  "confidence": 0.61,
+  "runner_up": "gulf",
+  "mixed": false,
+  "evidence": [
+   "كدا",
+   "كده",
+   "ده",
+   "مش",
+   "عشان",
+   "مره",
+   "طيب",
+   "عشان"
+  ]
+ },
+ "delivery": {
+  "first_word_s": 0.0,
+  "words_per_minute": 180.0,
+  "speech_in_first_second": true,
+  "language_probability": 0.989
+ },
+ "visual": {
+  "brightness": 0.516,
+  "motion": 0.165,
+  "cuts_in_hook": 0,
+  "contact_sheet": "/tmp/demo-ar/frames/7511388597858176263/sheet.jpg",
+  "frame_count": 9
+ },
+ "transcript": "هل اسم كريم؟ رافي رافي رافي انتعطيتني اشهد ايش قلت والله هل عطر بيجنن كتير حلو هاي ده ريحتو طيب كتير ودا بتجنن كمان والله انت اللي جنن والله يحفظ ايك يا رابي شكرا شكرا بتوفيك يا مرحب الله ما شاء الله عدة من جنبي قال العطر يجنن يهبل حبيبي يا رابي حبيبي الله يسعدك الشيخ والله علي والله نعابر شفوه كمل طريقه والله لا عرف ولا يعرفني شفوه كمل ما شغل بالجوال بس كدا وقف جنبي ما وقف حتوه ما شاء الله قال لي العطر يجنن قلت عادي اخذ صورك جا ما في مش كا صور لاني أنا صراحة ما نقدر وصفلكم يا جماعة والله العطر في كل مكان الناس تسأني عنه الناس يقول عطر ميز الناس عشان كده قلت اعلن تحدي اي شخص ما تجيه اشادات في هذا العطر ابت رجعو خذ فلوسك مرة انا واثق في قتاما هذا العطر تحطر منه ارفع راسك وخلق واثق وامشي وشوف شادات الناس بس",
+ "engine": "faster-whisper",
+ "model": "small",
+ "tags": [],
+ "notes": "",
+ "id": "hk-1d23388fb3",
+ "fingerprint": "1d23388fb329dffd8e35584ee49497b64cd99711a840ff56663b2a618e46d073"
+}

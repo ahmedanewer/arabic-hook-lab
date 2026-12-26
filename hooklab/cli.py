@@ -206,6 +206,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch.set_defaults(func=cmd_batch)
 
     p_bank = sub.add_parser("bank", help="inspect or export the hook bank")
+    p_bank.add_argument("--bank", help=f"hook bank file (default: {DEFAULT_BANK})")
     p_bank.add_argument("action", choices=["stats", "list", "export"])
     p_bank.add_argument("--limit", type=int, default=0)
     p_bank.add_argument("--dialect", help="filter an export by dialect label")

@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "name": "arabic-hook-lab hook bank",
- "updated_at": "2026-12-26T01:08:18Z",
- "count": 1,
+ "updated_at": "2026-12-26T01:11:45Z",
+ "count": 4,
  "entries": [
   {
    "schema": 1,
@@ -96,6 +96,202 @@
    "notes": "",
    "id": "hk-1d23388fb3",
    "fingerprint": "1d23388fb329dffd8e35584ee49497b64cd99711a840ff56663b2a618e46d073"
+  },
+  {
+   "schema": 1,
+   "created_at": "2026-12-26T01:10:21Z",
+   "language": "en",
+   "source": {
+    "url": "https://archive.org/download/TikTok-7380114280525614382/7380114280525614382.mp4",
+    "platform": "direct",
+    "video_id": "7380114280525614382",
+    "title": "7380114280525614382",
+    "uploader": "",
+    "duration_s": 0.0
+   },
+   "media": {
+    "duration_s": 23.1,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "has_audio": true,
+    "has_video": true,
+    "codec": "hevc"
+   },
+   "hook": {
+    "text": "I had one of those companies on tiktok send me free shit pay",
+    "window_s": 3.0,
+    "type": "number",
+    "type_ar": "رقم",
+    "confidence": 0.2,
+    "also": [],
+    "scores": {
+     "number": 0.492
+    },
+    "evidence": [
+     {
+      "pattern": "one",
+      "weight": 0.49,
+      "position": 2
+     }
+    ]
+   },
+   "dialect": {
+    "label": "english",
+    "label_ar": "إنجليزي",
+    "confidence": 1.0,
+    "runner_up": null,
+    "mixed": false,
+    "evidence": []
+   },
+   "delivery": {
+    "first_word_s": 0.24,
+    "words_per_minute": 282.6,
+    "speech_in_first_second": true,
+    "language_probability": 1.0
+   },
+   "visual": {
+    "brightness": 0.299,
+    "motion": 0.005,
+    "cuts_in_hook": 0,
+    "contact_sheet": "/tmp/demo-en/frames/7380114280525614382/sheet.jpg",
+    "frame_count": 9
+   },
+   "transcript": "I had one of those companies on tiktok send me free shit pay attention Creatine gummies see if they suck Hmm Just four of these are one serving I'm never gonna push products that I won't use and I probably wouldn't use this four out of ten",
+   "engine": "faster-whisper",
+   "model": "small",
+   "tags": [],
+   "notes": "",
+   "id": "hk-28b15b1bb2",
+   "fingerprint": "28b15b1bb2993f98320a907e104659103a277a35038a8ba82139001c1239195d"
+  },
+  {
+   "schema": 1,
+   "created_at": "2026-12-26T01:11:06Z",
+   "language": "en",
+   "source": {
+    "url": "https://archive.org/download/TikTok-7398627881334689067/7398627881334689067.mp4",
+    "platform": "direct",
+    "video_id": "7398627881334689067",
+    "title": "7398627881334689067",
+    "uploader": "",
+    "duration_s": 0.0
+   },
+   "media": {
+    "duration_s": 60.51,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "has_audio": true,
+    "has_video": true,
+    "codec": "hevc"
+   },
+   "hook": {
+    "text": "You guys know I like my peanut butter like I like my mustaches. Thick.",
+    "window_s": 3.0,
+    "type": "statement",
+    "type_ar": "خبر",
+    "confidence": 0.0,
+    "also": [],
+    "scores": {},
+    "evidence": []
+   },
+   "dialect": {
+    "label": "english",
+    "label_ar": "إنجليزي",
+    "confidence": 0.97,
+    "runner_up": null,
+    "mixed": false,
+    "evidence": []
+   },
+   "delivery": {
+    "first_word_s": 0.0,
+    "words_per_minute": 287.7,
+    "speech_in_first_second": true,
+    "language_probability": 1.0
+   },
+   "visual": {
+    "brightness": 0.443,
+    "motion": 0.066,
+    "cuts_in_hook": 1,
+    "contact_sheet": "/tmp/demo-en3/frames/7398627881334689067/sheet.jpg",
+    "frame_count": 9
+   },
+   "transcript": "You guys know I like my peanut butter like I like my mustaches. Thick. Pay attention. So with Scotty here, we're going to try the Fit Crunch Loaded Cookie Peanut Butter Blast. Cost macros taste. Let's do this thing. Dude, you're stealing my thing. It's not that serious. On cost, this is $40 for a 12-pack. That's $3.33 a bar. That's a fuck-beesh right out of 10. Fuck that guy. So for macros, you got 360 calories for 22 grams of protein. That's a 16 on the CTP. No. First impression out of the package. Looks like somebody took a shit on this thing. It's the melted baby roost. Fuck! Let's give it a try. For the amount of added sugar in that, that should be way better. That is not good. The protein flavor punches you in the face and then immediately disappears and then it's just dry, shock. No. I'm going to give that a 3.5 out of 10. Averaging those three scores, bring this bar to a 2.66 out of 10, which I'm going to bring back down to a 2.5. Fuck! Don't buy this. You fucked up, Robert. Again, Scotty? In my kitchen?",
+   "engine": "faster-whisper",
+   "model": "small",
+   "tags": [],
+   "notes": "",
+   "id": "hk-5cd5eb508d",
+   "fingerprint": "5cd5eb508d6ec4f807fe6f27efb1857068ac98a0ecfcbe7666f0304b9357f50b"
+  },
+  {
+   "schema": 1,
+   "created_at": "2026-12-26T01:11:45Z",
+   "language": "en",
+   "source": {
+    "url": "https://archive.org/download/TikTok-7434906508174855467/7434906508174855467.mp4",
+    "platform": "direct",
+    "video_id": "7434906508174855467",
+    "title": "7434906508174855467",
+    "uploader": "",
+    "duration_s": 0.0
+   },
+   "media": {
+    "duration_s": 87.05,
+    "width": 1080,
+    "height": 1920,
+    "fps": 57.79,
+    "has_audio": true,
+    "has_video": true,
+    "codec": "hevc"
+   },
+   "hook": {
+    "text": "Hey yo, what's good with it?",
+    "window_s": 3.0,
+    "type": "question",
+    "type_ar": "سؤال",
+    "confidence": 0.49,
+    "also": [],
+    "scores": {
+     "question": 1.938
+    },
+    "evidence": [
+     {
+      "pattern": "what",
+      "weight": 0.74,
+      "position": 2
+     }
+    ]
+   },
+   "dialect": {
+    "label": "english",
+    "label_ar": "إنجليزي",
+    "confidence": 0.96,
+    "runner_up": null,
+    "mixed": false,
+    "evidence": []
+   },
+   "delivery": {
+    "first_word_s": 1.3,
+    "words_per_minute": 211.8,
+    "speech_in_first_second": true,
+    "language_probability": 1.0
+   },
+   "visual": {
+    "brightness": 0.475,
+    "motion": 0.098,
+    "cuts_in_hook": 1,
+    "contact_sheet": "/tmp/demo-en4/frames/7434906508174855467/sheet.jpg",
+    "frame_count": 9
+   },
+   "transcript": "Hey yo, what's good with it? Today I am in Dallas, Texas. I got sushi from Blue Sushi Sake Grill. I got it. Let's try it and read a 1-2-10. You already know I got my first 8-kit. We're gonna start with the Philadelphia roll. 7 out of 10, spicy tecca. I think that's tuna. 5 out of 10, salmon nigiri. 6 out of 10. This is called the spider maki. I don't know what's on this. Product placement. 6 out of 10. This is the spider maki. Is this an actual spider? I'm not fucking with it. Doesn't really have much flavor to me. I'm gonna give that a 4 out of 10. This is the Philadelphia crawl. The only time I like raw fish. No. 4 out of 10. Spicy tecca. I'm not impressed. 3 out of 10. Salmon nigiri. Eat it. Yeah, tuna like that, no. Very funny, okay. It's not great. It sucks.",
+   "engine": "faster-whisper",
+   "model": "small",
+   "tags": [],
+   "notes": "",
+   "id": "hk-97960e985c",
+   "fingerprint": "97960e985c0fbd76013c23c5a16c9c5ed8df4971563ddb1ff67454226ddc4abc"
   }
  ]
 }
