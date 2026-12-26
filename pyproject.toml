@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arabic-hook-lab"
-version = "0.3.0"
+version = "0.4.0"
 description = "Arabic-first hook analyzer: pulls the first three seconds out of a Reel, TikTok or Short, classifies the hook and the dialect, and grows a shared hook bank."
 readme = "README.md"
 requires-python = ">=3.9"

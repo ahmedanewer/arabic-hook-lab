@@ -110,6 +110,20 @@ class Bank:
             "path": str(self.path),
         }
 
+    def recent(self, limit: int = 5) -> List[Dict[str, object]]:
+        """The newest entries first.
+
+        ``created_at`` is written by this package in UTC, so a plain string
+        sort is a time sort; the file position breaks a tie between two hooks
+        saved in the same second.
+        """
+        ordered = sorted(
+            enumerate(self.entries),
+            key=lambda pair: (str(pair[1].get("created_at", "")), pair[0]),
+            reverse=True,
+        )
+        return [entry for _index, entry in ordered[:limit]]
+
     def export_prompts(self, limit: int = 0, dialect: Optional[str] = None,
                        language: Optional[str] = None) -> str:
         """Markdown blocks ready to paste into any model as a prompt library."""

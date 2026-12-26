@@ -1,4 +1,4 @@
-"""Command line interface: hooklab analyze / batch / bank / contribute."""
+"""Command line interface: hooklab analyze / batch / bank / search / stats / export / compare."""
 
 from __future__ import annotations
 
@@ -15,6 +15,9 @@ from .analyze import analyze
 from .bank import Bank, DEFAULT_BANK, SCHEMA, entry_id, fingerprint
 from .hooks import labels as hook_labels
 from .dialect import labels as dialect_labels
+from . import export as export_mod
+from .compare import compare as compare_entries, render as render_compare, shared as shared_markers
+from .search import search as search_bank
 
 
 def _progress(message: str) -> None:
@@ -101,6 +104,117 @@ def cmd_bank(args) -> int:
                   f"{hook.get('type')}: {str(hook.get('text', ''))[:100]}")
     elif args.action == "export":
         print(bank.export_prompts(limit=args.limit, dialect=args.dialect, language=args.lang_filter))
+    return 0
+
+
+def _counts_line(counts: dict) -> str:
+    return " · ".join(f"{name} {count}" for name, count in counts.items()) or "none"
+
+
+def _source_line(entry) -> str:
+    source = entry.get("source") or {}
+    platform = str(source.get("platform") or "?")
+    url = str(source.get("url") or "")
+    return f"{platform} · {url}" if url else platform
+
+
+def cmd_search(args) -> int:
+    bank = Bank(args.bank) if args.bank else Bank()
+    try:
+        matches = search_bank(bank, args.text, limit=args.limit or None, hook_type=args.type,
+                              dialect=args.dialect, language=args.lang_filter)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps([m.as_dict() for m in matches], ensure_ascii=False, indent=1))
+        return 0
+    if not matches:
+        print(f'  no hooks match "{args.text}" in {len(bank.entries)} hooks')
+        return 1
+    for match in matches:
+        entry = match.entry
+        hook = entry.get("hook") or {}
+        dialect = entry.get("dialect") or {}
+        where = "hook text" if match.field == "hook" else "transcript"
+        print("")
+        print(f"  {entry.get('id')}  {hook.get('type')} / {dialect.get('label')}  "
+              f"(hook {hook.get('confidence')} · dialect {dialect.get('confidence')})  [{entry.get('language')}]")
+        print(f"  hook   : {str(hook.get('text', ''))[:110]}")
+        print(f"  source : {_source_line(entry)}")
+        print(f"  match  : {match.score} on {where} ({', '.join(match.tokens)})")
+    print("")
+    print(f'  {len(matches)} of {len(bank.entries)} hooks match "{args.text}"')
+    return 0
+
+
+def cmd_stats(args) -> int:
+    bank = Bank(args.bank) if args.bank else Bank()
+    stats = bank.stats()
+    recent = bank.recent(args.recent)
+    if args.json:
+        payload = dict(stats)
+        payload["recent"] = [
+            {
+                "id": entry.get("id"),
+                "created_at": entry.get("created_at", ""),
+                "type": (entry.get("hook") or {}).get("type", ""),
+                "dialect": (entry.get("dialect") or {}).get("label", ""),
+                "language": entry.get("language", ""),
+                "text": (entry.get("hook") or {}).get("text", ""),
+            }
+            for entry in recent
+        ]
+        print(json.dumps(payload, ensure_ascii=False, indent=1))
+        return 0
+    print("")
+    print(f"  bank     : {stats['path']}")
+    print(f"  hooks    : {stats['count']}")
+    print(f"  types    : {_counts_line(stats['by_type'])}")
+    print(f"  dialects : {_counts_line(stats['by_dialect'])}")
+    print(f"  languages: {_counts_line(stats['by_language'])}")
+    if recent:
+        print("")
+        print(f"  newest {len(recent)}:")
+        for entry in recent:
+            hook = entry.get("hook") or {}
+            dialect = entry.get("dialect") or {}
+            print(f"    {entry.get('id')}  {entry.get('created_at', '')}  "
+                  f"{hook.get('type')} / {dialect.get('label')}  {str(hook.get('text', ''))[:80]}")
+    print("")
+    return 0
+
+
+def cmd_export(args) -> int:
+    bank = Bank(args.bank) if args.bank else Bank()
+    formats = [item.strip() for item in str(args.format).split(",") if item.strip()]
+    try:
+        written = export_mod.write(bank, out_dir=args.out, formats=formats, dialect=args.dialect,
+                                   language=args.lang_filter, limit=args.limit or 0)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    count = len(export_mod.select(bank.entries, dialect=args.dialect, language=args.lang_filter,
+                                  limit=args.limit or 0))
+    for name, path in written.items():
+        print(f"  wrote {count} hooks to {path} ({name})")
+    return 0
+
+
+def cmd_compare(args) -> int:
+    bank = Bank(args.bank) if args.bank else Bank()
+    try:
+        left, right = compare_entries(bank, args.left, args.right)
+    except LookupError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps({"left": left.as_dict(), "right": right.as_dict(),
+                          "shared_markers": shared_markers(left, right)}, ensure_ascii=False, indent=1))
+        return 0
+    print("")
+    print(render_compare(left, right))
+    print("")
     return 0
 
 
@@ -212,6 +326,38 @@ def build_parser() -> argparse.ArgumentParser:
     p_bank.add_argument("--dialect", help="filter an export by dialect label")
     p_bank.add_argument("--lang-filter", help="filter an export by language code")
     p_bank.set_defaults(func=cmd_bank)
+
+    p_search = sub.add_parser("search", help="search the hook bank")
+    p_search.add_argument("text", help="words to look for, Arabic or English")
+    p_search.add_argument("--bank", help=f"hook bank file (default: {DEFAULT_BANK})")
+    p_search.add_argument("--limit", type=int, default=0, help="stop after this many matches")
+    p_search.add_argument("--type", help="only this hook type (e.g. question)")
+    p_search.add_argument("--dialect", help="only this dialect label (e.g. egyptian)")
+    p_search.add_argument("--lang-filter", help="only this language code (ar, en)")
+    p_search.add_argument("--json", action="store_true", help="print the matches as JSON")
+    p_search.set_defaults(func=cmd_search)
+
+    p_stats = sub.add_parser("stats", help="counts by type, dialect and language, plus the newest hooks")
+    p_stats.add_argument("--bank", help=f"hook bank file (default: {DEFAULT_BANK})")
+    p_stats.add_argument("--recent", type=int, default=5, help="how many recent additions to show")
+    p_stats.add_argument("--json", action="store_true", help="print the counts as JSON")
+    p_stats.set_defaults(func=cmd_stats)
+
+    p_export = sub.add_parser("export", help="export the bank as CSV and Markdown")
+    p_export.add_argument("--bank", help=f"hook bank file (default: {DEFAULT_BANK})")
+    p_export.add_argument("--out", default="out", help="folder to write the files into")
+    p_export.add_argument("--format", default="csv,md", help="csv, md or both (default: csv,md)")
+    p_export.add_argument("--dialect", help="only this dialect label")
+    p_export.add_argument("--lang-filter", help="only this language code (ar, en)")
+    p_export.add_argument("--limit", type=int, default=0)
+    p_export.set_defaults(func=cmd_export)
+
+    p_compare = sub.add_parser("compare", help="compare two hooks side by side")
+    p_compare.add_argument("left", help="id of the first hook (or the start of it)")
+    p_compare.add_argument("right", help="id of the second hook (or the start of it)")
+    p_compare.add_argument("--bank", help=f"hook bank file (default: {DEFAULT_BANK})")
+    p_compare.add_argument("--json", action="store_true", help="print both hooks as JSON")
+    p_compare.set_defaults(func=cmd_compare)
 
     p_contrib = sub.add_parser("contribute", help="package your new hooks for the shared bank")
     p_contrib.add_argument("--upstream", help="the bank you started from (default: the one in data/)")
